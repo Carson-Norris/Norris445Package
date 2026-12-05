@@ -1,0 +1,41 @@
+---
+title: "Flag_Weather"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+data("Flagstaff.Weather")
+
+# Create a graph of the Flagstaff.Weather data set with DATE on the x axis and PRCP, SNOW, TMAX, TMIN on the y axis in different colors with a legend. 
+
+Flagstaff.Weather %>%
+  pivot_longer(
+    cols = c(PRCP, SNOW, TMAX, TMIN),
+    names_to = "Variable",
+    values_to = "Value"
+  ) %>%
+  ggplot(aes(x = DATE, y = Value, color = Variable)) +
+  geom_line() +
+  facet_wrap(~ Variable, scales = "free_y", ncol = 1) +
+  scale_color_manual(
+    values = c(
+      PRCP = "blue",
+      SNOW = "purple",
+      TMAX = "red",
+      TMIN = "green"
+    )
+  ) +
+  labs(
+    title = "Flagstaff Weather Data",
+    x = "Date",
+    y = "Value"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none"
+  )
+```
